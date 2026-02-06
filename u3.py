@@ -1,14 +1,15 @@
 import random
 def Guess_Game():
-    rand=random.randint(1,10)
-    guess=int(input("type number here: "))
-    while guess != rand:
-        if guess>rand:
+    rand=random.randint(1,100)
+    guess=input("type number here: ")
+    Wrong_Guesses=[]
+    while int(guess) != rand:
+        if int(guess)>rand:
             print("too high")
-        elif guess<rand:
+        elif int(guess)<rand:
             print("too low")
-        guess=int(input("type another number here: "))
+        Wrong_Guesses.append(guess)
+        guess=input("type another number here: ")
     print("YOU WIN!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!")
-        
-
+    print(Wrong_Guesses)
 Guess_Game()
